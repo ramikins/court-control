@@ -1,0 +1,16 @@
+{
+  "_note": "Sample data. Replace with the real schedule after the participant list is final. Times are ISO with +08:00 (Manila).",
+  "matches": [
+    {
+      "id": "SAMPLE-001",
+      "time": "2026-12-19T08:00:00+08:00",
+      "court": 1,
+      "category": "Novice Men",
+      "stage": "Group",
+      "pairA": "Pair A (sample)",
+      "pairB": "Pair B (sample)",
+      "score": "",
+      "status": "scheduled"
+    }
+  ]
+}
