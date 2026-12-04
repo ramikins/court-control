@@ -1,0 +1,112 @@
+{
+  "_note": "Source: Powerhouse Champions Cup 2026 Final Registered Players, December 4, 2026. 82 pairs / 164 players. Team John (Sample) excluded.",
+  "categories": [
+    {
+      "name": "Novice Men's Doubles",
+      "pairs": [
+        ["Marcus David", "Tristan Santos"],
+        ["Michael Manganti", "Jowen David"],
+        ["Edmond Dagpin", "Franz Mercado"],
+        ["Regie Gautane", "EJ Albios"],
+        ["Carlo Gabriel Manalang", "Patrick Jeff Del Val"],
+        ["Raffa Micco Viado", "Carlo Payabyab"],
+        ["Albert Guzman", "Marco Guzman"],
+        ["Derick Sunga", "Jonathan Christian Mallari"],
+        ["Joey Templado", "Jireh Sorote"],
+        ["Jophet Dela Cruz", "Patrick Josh Quiazon"],
+        ["Billy Abalus", "Richard Martin"],
+        ["Cyruz Romero", "Matt Gulapa"],
+        ["Neal Andre Castillo", "Hans Christophe Javier"],
+        ["Terence Lagman", "Paulo Maurice Javier"],
+        ["Oscar Luis Lagman", "Carl Javier"],
+        ["Cora Almeida", "Ariel Almeida"],
+        ["Daniel Ezekiel Cruz", "Rob Miranda"],
+        ["Asher Almeida", "Caden Visser"],
+        ["John Paul Policarpio", "Jezerel Santos"],
+        ["Jayson Guzman", "Louie David"],
+        ["Jedd Gudes", "Stephen Matthew Reyes"],
+        ["Angelo Lazaro", "Job Manese"],
+        ["Joel Halili", "Julius Johnson"],
+        ["Jefrey Marcelo", "Christian Mañalac"],
+        ["Fernando Mamac", "Raul Mamac"],
+        ["Josh Santi", "Paul Galang"]
+      ]
+    },
+    {
+      "name": "Novice Mixed Doubles",
+      "pairs": [
+        ["Reymond Lim", "Regind Lim"],
+        ["Karrel Santos", "Viner Hernan Santos"],
+        ["Rhema Jireh Tanglao", "Wilhelmin Silos"],
+        ["Patricia Camaya", "Rowie Camaya"],
+        ["Ivan Alivio", "Alyannah Valdez"],
+        ["Jermie Lugtu", "Michelin Lugtu"],
+        ["Nille Garcia", "Vin Garcia"],
+        ["Kae Patio", "Ken Patio"],
+        ["Gian Paulo Bote", "Alyana Marie Reyes"],
+        ["Bill Manabat", "Paulyn Sotto"],
+        ["Jayvee Galang", "Pamela Guzman"],
+        ["Lebron Lupera", "Kim Ricalde"],
+        ["Fernando Paras", "April Jane Paras"],
+        ["Shermey Dane Gamboa", "Aldwin Tadeo"],
+        ["Jemo Ambrocio", "Jenny Ambrocio"],
+        ["Paolo Sazon", "Lorrie Tengco"],
+        ["Kin Sabinnah Gantan", "Marcus Andrei Siapo"],
+        ["Lisl Camille Gumabon", "Gladden Jake Gumabon"],
+        ["Mchale Yalung", "Kera Yale Gomez"],
+        ["Nissie Angelica Capulong", "Roi Quiroz"]
+      ]
+    },
+    {
+      "name": "Novice Women's Doubles",
+      "pairs": [
+        ["Joana Marie Patiño", "Clarizza Marie Constantino"],
+        ["Aiza Cuyugan", "Kaye Mercado"],
+        ["Jonina Marie Simon", "Abby Dyan Joson"],
+        ["Adeline Anne Tanjutco", "Charisse Pacay"],
+        ["Karla Lacap", "Jenna Samalca"],
+        ["Irene Claire Miclat", "Rose Ann Gopez"],
+        ["Angel Umali", "Christelle Kate Mallari"],
+        ["Andrea Loquinario", "Ria Corpuz"],
+        ["Jeinah Mae Reyes", "Angelica Mamangun"],
+        ["Danielle Paras", "Ann Castillo"]
+      ]
+    },
+    {
+      "name": "Intermediate Men's Doubles",
+      "pairs": [
+        ["Aldrin Ray David", "Jian Aldrin Tuazon"],
+        ["Gerome Santos", "Marc Ryan Bernardo"],
+        ["Dylan Manalo", "Son Bautista"],
+        ["Quent Licup", "Em Pineda"],
+        ["Ervin Alamares", "Cholo Soto"],
+        ["Conrado Romero", "Tobbiel Selom"],
+        ["CJ Co", "Gab Estrada"],
+        ["Rei Christian Magtalas", "Cyrus Javier"],
+        ["Mhelkhie Gautane", "Paul Yumang"],
+        ["Pao Sarmiento", "Isaac Reyes"],
+        ["Emmanuel Castillo", "Jonah Hahn Santos"],
+        ["Ico Bermudo", "Aldrei Bermudo"],
+        ["Karlo Catli", "Jabez Labrador"],
+        ["Aj Tuazon", "Jed Cuyugan"],
+        ["Louie Carlo Cahilo", "Fernando Jr Dela Cruz"],
+        ["Darwin Malicdem", "Aron Santiago"],
+        ["Francis Piolo Nuñez", "Anton Gonzalo Macalino"],
+        ["Juan Ricardo Medina", "Bryant Jimeno"],
+        ["Kyle Cody Santos", "Nio Acejo"],
+        ["Rode Cordova", "Kenneth Panganiban"]
+      ]
+    },
+    {
+      "name": "Intermediate Mixed Doubles",
+      "pairs": [
+        ["Francis Fortes", "Amanda Nepomuceno"],
+        ["Henry Ang", "Jessika Cuyugan"],
+        ["Donna Jem Bayani", "Jaime Manalansan"],
+        ["Aurra Camaya", "Hermas Suñga"],
+        ["Samantha Bautista", "Will Canlas"],
+        ["Mark Gerald Reyes", "Janel Esguerra"]
+      ]
+    }
+  ]
+}
