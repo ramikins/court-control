@@ -204,7 +204,7 @@
       <h2 class="mt">${esc(cat.name)}</h2><p class="small muted">${esc(note)}</p>
       <div class="grid ${groups.length > 1 ? "g2" : ""}">${groups.map((g) => standingsTable(ev, g)).join("")}</div>
       <div class="legend"><span><b>W-L</b> wins–losses</span><span><b>PF/PA</b> points for/against</span><span><b>PD</b> point difference</span><span><b>Clinched</b> sure to advance</span><span><b>Out</b> can no longer advance</span></div>
-      <p class="small muted">Ranking (Official Rules §7 and §11): 1) wins 2) head-to-head, for two tied pairs 3) point difference 4) points won 5) tiebreak game to 3, rally scoring. When a step separates one pair from a three-way tie, the others start again from step 2. Forfeits count 11–0. Match Control enters tiebreak-game winners when setting the semifinal pairs.</p>`;
+      <p class="small muted">Ranking (Official Rules §7 and §11): 1) wins 2) head-to-head, for two tied pairs 3) point difference 4) points won 5) tiebreak game to 3, rally scoring. With three or more pairs tied, head-to-head is skipped. Forfeits count 11–0. Match Control enters tiebreak-game winners when setting the semifinal pairs.</p>`;
   };
 
   // ---- brackets ----

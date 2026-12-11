@@ -1,9 +1,9 @@
 // ============================================================
 //  ENGINE — turns raw scores into standings, knockout pairings,
 //  court queues and event status.
-//  Ranking (Official Rules §7 and §11): wins → head-to-head (two
-//  tied pairs) → point difference → points won → tiebreak game. When a
-//  step separates a pair from a 3+ way tie, the rest start again.
+//  Ranking (Official Rules §7): wins → head-to-head (only when exactly
+//  two pairs are tied) → point difference → points won → tiebreak game.
+//  Each step is used once, top to bottom (no restarting).
 //  Keys in the store:
 //    g:<matchId> → {a,b,status:"live"|"final",result:"normal"|"retired"|"forfeit",ts}
 //    t:<matchId> → {called,time,court,note,a,b}   (a/b = manual pair override)
@@ -107,9 +107,9 @@ window.Engine = (function () {
     });
     rows.forEach((r) => { r.PD = r.PF - r.PA; });
     // sort: wins, then (2-way) head-to-head, then PD, PF
-    // Tiebreakers: split by wins; inside a tied block of exactly two, head-to-head;
-    // otherwise split by point difference, then points won. Each smaller block that
-    // is still tied starts again from the top (so two left over → head-to-head).
+    // Tiebreakers (anniversary style): split by wins; a block of exactly two tied
+    // pairs uses head-to-head; otherwise rank the whole block by point difference,
+    // then points won. Pairs still level → tiebreak game (entered by Match Control).
     const split = (list, f) => { const m = new Map(); list.forEach((r) => { const k = f(r); m.has(k) || m.set(k, []); m.get(k).push(r); }); return [...m.entries()].sort((a, b) => b[0] - a[0]).map((e) => e[1]); };
     const rank = (list) => {
       if (list.length < 2) return list;
@@ -118,13 +118,9 @@ window.Engine = (function () {
         if (x.beat.has(y.id)) { x.h2h = y.id; return [x, y]; }
         if (y.beat.has(x.id)) { y.h2h = x.id; return [y, x]; }
       }
-      for (const f of [(r) => r.PD, (r) => r.PF]) {
-        const parts = split(list, f);
-        // separate the top block; everyone left starts again from the first tiebreaker
-        if (parts.length > 1) return [...rank(parts[0]), ...rank(parts.slice(1).flat())];
-      }
-      list.forEach((r) => { r.coin = true; });
-      return [...list].sort((a, b) => a.id.localeCompare(b.id));
+      const out = [...list].sort((a, b) => b.PD - a.PD || b.PF - a.PF || a.id.localeCompare(b.id));
+      out.forEach((r) => { r.coin = out.some((q) => q !== r && q.PD === r.PD && q.PF === r.PF); });
+      return out;
     };
     const ranked = split(rows, (r) => r.W).flatMap(rank);
     rows.length = 0; rows.push(...ranked);
