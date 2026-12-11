@@ -1,148 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Match Control | Powerhouse Champions Cup 2026</title>
-<style>
-  :root {
-    --green:#1E4D2B; --green-dark:#143420; --orange:#E0602D; --cream:#F3EAD3; --gold:#E8B923;
-    --ink:#1b1f24; --muted:#5b6470; --line:#dcd3bd; --bg:#FBF8F1; --live:#E0602D;
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.4; }
-  header { background:var(--green); color:var(--cream); padding:18px 16px; border-bottom:4px solid var(--gold); display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-  header img { height:64px; }
-  header h1 { margin:0; font-size:1.3rem; text-transform:uppercase; letter-spacing:.04em; }
-  header p { margin:4px 0 0; opacity:.92; font-size:.9rem; }
-  nav { background:var(--green-dark, #143420); padding:8px 16px; }
-  nav a { color:var(--cream); text-decoration:none; font-weight:600; font-size:.9rem; margin-right:16px; }
-  nav a:hover { color:var(--gold); }
-  main { max-width:1000px; margin:0 auto; padding:16px; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:14px; }
-  .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
-  select { padding:8px; border:1px solid #c5ccd4; border-radius:8px; font:inherit; background:#fff; }
-  .muted { color:var(--muted); font-size:.85rem; }
-  table { width:100%; border-collapse:collapse; background:#fff; }
-  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); font-size:.92rem; vertical-align:top; }
-  th { background:var(--green); color:var(--cream); font-weight:600; position:sticky; top:0; }
-  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:.78rem; font-weight:700; background:#e5e7eb; }
-  .badge.live { background:var(--live); color:#fff; }
-  .badge.done { background:var(--green); color:var(--cream); }
-  .score { font-variant-numeric: tabular-nums; font-weight:700; white-space:nowrap; }
-  .wrap { overflow-x:auto; }
-  .closed { text-align:center; padding:40px 16px; }
-  .closed h2 { color:var(--green); text-transform:uppercase; }
-  footer { color:var(--muted); font-size:.85rem; text-align:center; padding:16px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Powerhouse Champions Cup 2026 · Match Control</title>
+  <meta name="description" content="Powerhouse Champions Cup 2026 — live courts, schedule, standings, semifinals and medals. Saturday, Dec 19, 2026 · KingCourts Pampanga.">
+  <meta name="theme-color" content="#123a22">
+  <meta property="og:title" content="Powerhouse Champions Cup 2026 · Match Control">
+  <meta property="og:description" content="Where Champions Rise. Live courts, schedule and standings — Dec 19, 2026, KingCourts Pampanga.">
+  <meta property="og:image" content="https://courtcontrolph.com/powerhouse/logo.png">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <img src="logo.png" alt="Powerhouse Champions Cup 2026 logo">
-  <div>
-    <h1>Match Control</h1>
-    <p>Powerhouse Champions Cup 2026 · December 19, 2026 · KingCourts Pampanga</p>
-  </div>
-</header>
-<nav>
-  <a href="protest/">Category protest</a>
-</nav>
-
-<main>
-  <section class="card closed" id="gate" style="display:none">
-    <h2>Match Control opens December 13, 2026</h2>
-    <p class="muted">Schedule and scores will appear here on that date (Manila time).</p>
-  </section>
-
-  <div id="app" style="display:none">
-    <div class="toolbar">
-      <label class="muted" for="catFilter">Category</label>
-      <select id="catFilter"><option value="">All categories</option></select>
-      <label class="muted" for="courtFilter">Court</label>
-      <select id="courtFilter"><option value="">All courts</option></select>
-      <span class="muted" id="updated"></span>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="demo-bar" class="demo-bar" hidden>Practice mode: scores are stored only in this browser.</div>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#/"><img src="logo.png" alt=""><span><b>Champions Cup</b><small>Powerhouse 2026 · Match Control</small></span></a>
+      <nav class="nav" id="nav" aria-label="Main"></nav>
+      <span class="conn" id="conn"></span>
     </div>
-    <section class="card wrap">
-      <table>
-        <thead>
-          <tr><th>Time</th><th>Court</th><th>Category</th><th>Stage</th><th>Pair A</th><th>Pair B</th><th>Score</th><th>Status</th></tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </section>
-    <p class="muted">Updates automatically every 60 seconds.</p>
-  </div>
-</main>
-
-<footer><img src="club-logo.png" alt="Powerhouse Pickleball Club logo" style="height:48px;display:block;margin:0 auto 8px">Hosted and organized by Powerhouse Pickleball Club · Match control by Sunrise Pickleball Crew</footer>
-
-<script>
-  // ---- SETTINGS ----
-  const OPEN_AT = new Date("2026-12-13T00:00:00+08:00");
-  const DATA_URL = "data/matches.json";
-  const REFRESH_MS = 60000;
-  // ------------------
-
-  const gate = document.getElementById("gate");
-  const app = document.getElementById("app");
-
-  if (new Date() < OPEN_AT) {
-    gate.style.display = "block";
-  } else {
-    app.style.display = "block";
-    load();
-    setInterval(load, REFRESH_MS);
-  }
-
-  let allMatches = [];
-
-  async function load() {
-    try {
-      const res = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
-      const data = await res.json();
-      allMatches = data.matches || [];
-      document.getElementById("updated").textContent = "Last updated: " + new Date().toLocaleTimeString("en-PH", { timeZone: "Asia/Manila" });
-      fillFilters();
-      render();
-    } catch (err) {
-      document.getElementById("updated").textContent = "Could not load schedule. Retrying…";
-    }
-  }
-
-  function fillFilters() {
-    const cat = document.getElementById("catFilter");
-    const court = document.getElementById("courtFilter");
-    if (cat.options.length === 1) {
-      [...new Set(allMatches.map(m => m.category))].sort().forEach(c => cat.add(new Option(c, c)));
-      [...new Set(allMatches.map(m => m.court))].sort((a,b) => a-b).forEach(c => court.add(new Option("Court " + c, c)));
-      cat.addEventListener("change", render);
-      court.addEventListener("change", render);
-    }
-  }
-
-  function render() {
-    const cat = document.getElementById("catFilter").value;
-    const court = document.getElementById("courtFilter").value;
-    const rows = allMatches
-      .filter(m => !cat || m.category === cat)
-      .filter(m => !court || String(m.court) === court)
-      .sort((a,b) => a.time.localeCompare(b.time) || a.court - b.court);
-
-    document.getElementById("rows").innerHTML = rows.map(m => {
-      const t = new Date(m.time).toLocaleTimeString("en-PH", { hour:"2-digit", minute:"2-digit", timeZone:"Asia/Manila" });
-      const badge = m.status === "live" ? '<span class="badge live">LIVE</span>'
-                  : m.status === "done" ? '<span class="badge done">Final</span>'
-                  : '<span class="badge">Scheduled</span>';
-      return `<tr>
-        <td>${t}</td><td>${m.court}</td><td>${esc(m.category)}</td><td>${esc(m.stage)}</td>
-        <td>${esc(m.pairA)}</td><td>${esc(m.pairB)}</td>
-        <td class="score">${esc(m.score || "–")}</td><td>${badge}</td></tr>`;
-    }).join("") || '<tr><td colspan="8" class="muted">No matches to show.</td></tr>';
-  }
-
-  function esc(s) {
-    return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  }
-</script>
+  </header>
+  <main id="main" class="wrap" tabindex="-1"></main>
+  <footer>
+    <div class="wrap">
+      <div class="foot-brand"><img src="club-logo.png" alt="Powerhouse Pickleball Club logo"><div>Powerhouse Champions Cup 2026 · Saturday, Dec 19, 2026 · KingCourts Pampanga<br><span class="muted">Organized by Powerhouse Pickleball Club · Match Control by Sunrise Pickleball Crew</span></div></div>
+      <div><a href="rules/">Rules</a> · <a href="participants/">Participants</a> · <a href="#/tv">TV mode</a> · <a href="#/control">Match Control</a></div>
+    </div>
+  </footer>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
 </body>
 </html>
