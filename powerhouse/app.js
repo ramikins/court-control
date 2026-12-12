@@ -328,7 +328,11 @@
     const sel = focusId && "selectionStart" in act ? [act.selectionStart, act.selectionEnd] : null;
     const dirty = {};
     main.querySelectorAll("[data-dirty]").forEach((el) => { if (el.id) dirty[el.id] = el.value; });
+    // keep the sponsor banner's scroll position across re-renders (Home redraws every 30 s)
+    const spOld = main.querySelector(".sp-track"), spAnim = spOld && spOld.getAnimations ? spOld.getAnimations()[0] : null;
+    const spTime = spAnim ? spAnim.currentTime : null;
     main.innerHTML = gated(r) ? gateView() : views[r](arg);
+    if (spTime != null) { const t = main.querySelector(".sp-track"), a2 = t && t.getAnimations ? t.getAnimations()[0] : null; if (a2) a2.currentTime = spTime; }
     Object.entries(dirty).forEach(([id, v]) => { const el = document.getElementById(id); if (el) { el.value = v; el.dataset.dirty = "1"; } });
     if (focusId) { const el = document.getElementById(focusId); if (el) { el.focus(); try { sel && el.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
     renderNav();
