@@ -11,7 +11,7 @@ window.SPC_CONFIG = {
 
   // Public pages show "opens on…" until this moment (Manila time).
   // Match Control (#/control) and practice mode (?demo) work any time.
-  OPEN_AT: "2026-12-13T00:00:00+08:00",
+  OPEN_AT: "",   // empty = site is open now (was 2026-12-13)
 
   EVENT: {
     name: "Powerhouse Champions Cup",
@@ -47,5 +47,31 @@ window.SPC_CONFIG = {
   //   { name: "Sponsor Name", file: "sp-sponsor-name.png" },
   // Leave "file" empty to show the name as text until the logo arrives.
   SPONSORS: [
+    { name: "AGMG Marketing", file: "sp-agmg-marketing.png" },
+    { name: "Andrél Fragrance", file: "sp-andrel-fragrance.png" },
+    { name: "Archive Garage", file: "sp-archive-garage.png" },
+    { name: "Ceremo", file: "sp-ceremo.png" },
+    { name: "Dahan", file: "sp-dahan.png" },
+    { name: "élan Permanent Make Up Studio", file: "sp-elan-permanent-make-up-studio.png" },
+    { name: "Ember Neighborhood Cafe", file: "sp-ember-neighborhood-cafe.png" },
+    { name: "Healthy Gut Pathway", file: "sp-healthy-gut-pathway.png" },
+    { name: "Hello Mello", file: "sp-hello-mello.png" },
+    { name: "HUE Hausland Urban Estates", file: "sp-hue-hausland-urban-estates.png" },
+    { name: "J.T.C Luxe", file: "sp-j-t-c-luxe.png" },
+    { name: "Kaji Architects", file: "sp-kaji-architects.png" },
+    { name: "KingCourts Pickleball", file: "sp-kingcourts-pickleball.png" },
+    { name: "Laced & Clean", file: "sp-laced-clean.png" },
+    { name: "Lacquer Nail Studio", file: "sp-lacquer-nail-studio.png" },
+    { name: "Maki Mura Ramen Bar", file: "sp-maki-mura-ramen-bar.png" },
+    { name: "Makus Home Cooking", file: "sp-makus-home-cooking.png" },
+    { name: "Muhlach", file: "sp-muhlach.png" },
+    { name: "OMG! One More Game", file: "sp-omg-one-more-game.png" },
+    { name: "OTAB Advertising", file: "sp-otab-advertising.png" },
+    { name: "Pickleball Central PH Pampanga", file: "sp-pickleball-central-ph-pampanga.png" },
+    { name: "Silogmax", file: "sp-silogmax.png" },
+    { name: "Sunrise Pickleball Crew", file: "sp-sunrise-pickleball-crew.png" },
+    { name: "Tanglao Realty Corporation", file: "sp-tanglao-realty-corporation.png" },
+    { name: "Vintage Haul Jewelry", file: "sp-vintage-haul-jewelry.png" },
+    { name: "Vue Optical & Aesthetics", file: "sp-vue-optical-aesthetics.png" },
   ]
 };

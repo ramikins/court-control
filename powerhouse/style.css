@@ -367,3 +367,11 @@ body{background:radial-gradient(1000px 600px at 50% -10%,rgba(242,194,48,.10),tr
 .tv-courts .court .score-row .n{font-size:15px}
 @media (max-width:1300px){.tv-courts{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:900px){.tv-courts{grid-template-columns:repeat(2,1fr)}}
+
+/* Sponsor strip: dark panel so the white logos show */
+.sponsors{background:linear-gradient(180deg,#174729,#123a22);border:1px solid var(--line);padding:14px 0 16px}
+.sp-title{color:var(--accent)}
+.sp{height:64px}
+.sp img{height:64px;max-width:220px;border-radius:0}
+.sp-track{gap:40px;animation-duration:70s}
+.sp-txt{color:var(--text);border-color:var(--line)}

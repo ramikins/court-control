@@ -65,7 +65,7 @@
     const items = C.SPONSORS.map((s) => s.file
       ? `<div class="sp"><img src="${esc(s.file)}" alt="${esc(s.name)}" loading="lazy"></div>`
       : `<div class="sp sp-txt">${esc(s.name)}</div>`).join("");
-    return `<section class="sponsors" aria-label="Our sponsors"><div class="sp-title">Thank you to our sponsors</div>
+    return `<section class="sponsors" aria-label="Our sponsors and partners"><div class="sp-title">Thank you to our sponsors &amp; partners</div>
       <div class="sp-viewport"><div class="sp-track">${items}${items.replace(/<div class="sp/g, '<div aria-hidden="true" class="sp')}</div></div></section>`;
   }
 
@@ -199,7 +199,7 @@
       NWD: "2 brackets of 5, full round robin (4 games each). Top 2 of each bracket go to the semifinals: 1st A vs 2nd B, 1st B vs 2nd A.",
       NXD: "4 brackets of 5, full round robin (4 games each). Bracket winners go to the semifinals: A vs B, C vs D." }[ev];
     return `<div class="page-head"><div><div class="eyebrow">Live standings</div><h1>Standings</h1><p>Updated the moment Match Control records a result.</p></div>
-      <a class="btn" href="#/brackets">Eliminations</a></div>
+      <a class="btn" href="#/brackets">Semis &amp; Medals</a></div>
       ${seg(stTab, "cat", C.CATEGORIES.map((c) => [c.code, c.short]), "st")}
       <h2 class="mt">${esc(cat.name)}</h2><p class="small muted">${esc(note)}</p>
       <div class="grid ${groups.length > 1 ? "g2" : ""}">${groups.map((g) => standingsTable(ev, g)).join("")}</div>
@@ -345,7 +345,8 @@
       <div class="presents">${esc(E.organizer)} presents</div>
       <img class="hero-logo" src="logo.png" alt="Powerhouse Champions Cup 2026">
       <div class="status-banner"><div><b>Match Control opens ${esc(d)}</b><div class="small">The schedule, brackets and live scores will appear here. Tournament day: ${esc(E.dayLabel)}, ${esc(E.dateLabel)} · ${esc(E.venue)}, ${esc(E.city)}.</div></div></div>
-      <div class="row hero-btns"><a class="btn primary" href="rules/">Official rules</a><a class="btn" href="participants/">Participants</a></div></section>`;
+      <div class="row hero-btns"><a class="btn primary" href="rules/">Official rules</a><a class="btn" href="participants/">Participants</a></div></section>
+      ${sponsorStrip()}`;
   }
 
   function tick() {
