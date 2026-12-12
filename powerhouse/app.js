@@ -63,7 +63,7 @@
   function sponsorStrip() {
     if (!C.SPONSORS || !C.SPONSORS.length) return "";
     const items = C.SPONSORS.map((s) => s.file
-      ? `<div class="sp"><img src="${esc(s.file)}" alt="${esc(s.name)}" loading="lazy"></div>`
+      ? `<div class="sp"><img src="${esc(s.file)}" alt="${esc(s.name)}" decoding="async"></div>`
       : `<div class="sp sp-txt">${esc(s.name)}</div>`).join("");
     return `<section class="sponsors" aria-label="Our sponsors and partners"><div class="sp-title">Thank you to our sponsors &amp; partners</div>
       <div class="sp-viewport"><div class="sp-track">${items}${items.replace(/<div class="sp/g, '<div aria-hidden="true" class="sp')}</div></div></section>`;

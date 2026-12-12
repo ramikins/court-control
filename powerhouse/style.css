@@ -375,3 +375,6 @@ body{background:radial-gradient(1000px 600px at 50% -10%,rgba(242,194,48,.10),tr
 .sp img{height:64px;max-width:220px;border-radius:0}
 .sp-track{gap:40px;animation-duration:70s}
 .sp-txt{color:var(--text);border-color:var(--line)}
+/* Seamless loop: spacing as margin on every logo (so the copy starts exactly at 50%) */
+.sp-track{gap:0}
+.sp{margin-right:40px}
