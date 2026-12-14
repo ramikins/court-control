@@ -76,7 +76,7 @@ window.SPC_DATA = {
 "id": "IMD11",
 "ev": "IMD",
 "group": "C",
-"p1": "Rode Cordova",
+"p1": "Roden Cordova",
 "p2": "Kenneth Panganiban"
 },
 {
